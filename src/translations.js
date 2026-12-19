@@ -74,6 +74,21 @@ const messages={
   ,'Follow official emergency instructions':['आधिकारिक आपातकालीन निर्देश मानें','अधिकृत आपत्कालीन सूचना पाळा']
   ,'Check original sources, dates and locations before sharing.':['साझा करने से पहले मूल स्रोत, तारीख और स्थान जाँचें।','सामायिक करण्यापूर्वी मूळ स्रोत, तारखा आणि ठिकाणे तपासा.']
   ,'Review original publications and official guidance. A repeated claim alone does not establish truth.':['मूल प्रकाशन और आधिकारिक निर्देश जाँचें। दावे का दोहराव सत्य सिद्ध नहीं करता।','मूळ प्रकाशने आणि अधिकृत सूचना तपासा. दावा पुन्हा सांगितल्याने सत्य सिद्ध होत नाही.']
+  ,"Open camera":["कैमरा खोलें", "कॅमेरा उघडा"]
+  ,"Waiting for camera permission…":["कैमरे की अनुमति की प्रतीक्षा है…", "कॅमेऱ्याच्या परवानगीची वाट पाहत आहे…"]
+  ,"Cancel":["रद्द करें", "रद्द करा"]
+  ,"Camera preview":["कैमरा पूर्वावलोकन", "कॅमेरा पूर्वदृश्य"]
+  ,"Capture photo":["फोटो लें", "फोटो घ्या"]
+  ,"Stop camera":["कैमरा बंद करें", "कॅमेरा बंद करा"]
+  ,"Camera stays on only during preview. Capture a photo, then extract its text for review.":["कैमरा केवल पूर्वावलोकन के दौरान चालू रहता है। फोटो लेकर समीक्षा के लिए पाठ निकालें।", "कॅमेरा फक्त पूर्वदृश्यादरम्यान सुरू राहतो. फोटो घेऊन तपासणीसाठी मजकूर काढा."]
+  ,"Camera access requires HTTPS or localhost and a supported browser.":["कैमरे के लिए HTTPS या localhost और समर्थित ब्राउज़र आवश्यक है।", "कॅमेऱ्यासाठी HTTPS किंवा localhost आणि समर्थित ब्राउझर आवश्यक आहे."]
+  ,"Camera permission was denied. Allow camera access in your browser settings or upload an image.":["कैमरे की अनुमति नहीं मिली। ब्राउज़र सेटिंग में अनुमति दें या चित्र अपलोड करें।", "कॅमेऱ्याची परवानगी नाकारली. ब्राउझर सेटिंगमध्ये परवानगी द्या किंवा प्रत अपलोड करा."]
+  ,"No camera was found. Upload an image instead.":["कैमरा नहीं मिला। चित्र अपलोड करें।", "कॅमेरा सापडला नाही. प्रत अपलोड करा."]
+  ,"The camera is in use or unavailable. Close other camera apps and try again.":["कैमरा व्यस्त है। दूसरे कैमरा ऐप बंद करके फिर प्रयास करें।", "कॅमेरा वापरात आहे. इतर कॅमेरा अॅप बंद करून पुन्हा प्रयत्न करा."]
+  ,"Camera could not be opened. Try uploading an image instead.":["कैमरा नहीं खुल सका। चित्र अपलोड करें।", "कॅमेरा उघडता आला नाही. प्रत अपलोड करा."]
+  ,"Camera preview could not start.":["कैमरा पूर्वावलोकन शुरू नहीं हुआ।", "कॅमेरा पूर्वदृश्य सुरू झाले नाही."]
+  ,"Camera preview is not ready yet.":["कैमरा पूर्वावलोकन अभी तैयार नहीं है।", "कॅमेरा पूर्वदृश्य अजून तयार नाही."]
+  ,"Camera capture failed.":["फोटो नहीं लिया जा सका।", "फोटो घेता आला नाही."]
 };
 export function translate(language,text) {
   if(language==='English'||typeof text!=='string') return text;
