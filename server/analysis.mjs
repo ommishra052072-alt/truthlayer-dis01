@@ -14,7 +14,7 @@ export async function analyse(claim, sources, language='English', fetcher=fetch,
   if(env.TRUTHLAYER_ENABLE_AI!=='true' || !env.GEMINI_API_KEY) return null;
   const model=env.GEMINI_MODEL||'gemini-3.5-flash-lite';
   if(!/^[a-zA-Z0-9._-]+$/.test(model)) throw Error('Invalid Gemini model.');
-  const response=await fetcher('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
+  const requestOptions={
     method:'POST',signal:AbortSignal.timeout(30000),
     headers:{'x-goog-api-key':env.GEMINI_API_KEY,'Content-Type':'application/json'},
     body:JSON.stringify({
@@ -22,7 +22,15 @@ export async function analyse(claim, sources, language='English', fetcher=fetch,
       contents:[{role:'user',parts:[{text:JSON.stringify({claim,language,sources:sources.map(s=>({id:s.id,title:s.name,url:s.url,publishedAt:s.publishedAt,text:s.text}))})}]}],
       generationConfig:{responseMimeType:'application/json',responseJsonSchema:schema}
     })
-  });
+  };
+  let response=await fetcher('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',requestOptions);
+  if(!response.ok && [401,403,429,500,502,503,504].includes(response.status) && env.GEMINI_BACKUP_API_KEY && env.GEMINI_BACKUP_API_KEY!==env.GEMINI_API_KEY) {
+    await response.body?.cancel();
+    response=await fetcher('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
+      ...requestOptions,signal:AbortSignal.timeout(30000),
+      headers:{...requestOptions.headers,'x-goog-api-key':env.GEMINI_BACKUP_API_KEY}
+    });
+  }
   if(!response.ok) throw Error('Gemini service unavailable (HTTP '+response.status+').');
   const data=await response.json();
   const candidate=data.candidates?.[0];

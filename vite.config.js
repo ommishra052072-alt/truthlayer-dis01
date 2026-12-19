@@ -4,7 +4,7 @@ import { apiMiddleware } from "./server/verify.mjs";
 
 export default defineConfig(({mode}) => {
   const env=loadEnv(mode,process.cwd(),'');
-  for(const key of ['GEMINI_API_KEY','GEMINI_MODEL','TRUTHLAYER_ENABLE_AI','TRUTHLAYER_DB']) {
+  for(const key of ['GEMINI_API_KEY','GEMINI_BACKUP_API_KEY','GEMINI_MODEL','TRUTHLAYER_ENABLE_AI','TRUTHLAYER_DB']) {
     if(!process.env[key] && env[key]) process.env[key]=env[key];
   }
   return {
