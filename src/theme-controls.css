@@ -1,0 +1,33 @@
+:root[data-theme="dark"] { color-scheme: dark; }
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  padding: 8px 11px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.theme-toggle:hover { border-color: var(--blue); }
+.theme-toggle:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.coverage-card {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel2);
+}
+.coverage-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.coverage-heading strong { font-size: 22px; color: var(--blue); }
+.coverage-track { height: 9px; border-radius: 20px; background: var(--line); overflow: hidden; margin: 9px 0; }
+.coverage-track span { display: block; height: 100%; background: var(--blue); border-radius: inherit; }
+.coverage-card small { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; }
+@media (max-width: 560px) {
+  .theme-toggle span { display: none; }
+  .theme-toggle { padding: 7px; }
+  .top-actions { gap: 8px; }
+}

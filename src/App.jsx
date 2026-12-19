@@ -3,9 +3,10 @@ import './workspace.css';
 import {translate} from './translations.js';
 import CameraCapture from './CameraCapture.jsx';
 import LocationPicker from './LocationPicker.jsx';
+import { evidenceCoverage } from './evidence-coverage.mjs';
 const LanguageContext=React.createContext('English');
 const useTranslation=()=>{const language=useContext(LanguageContext);return text=>translate(language,text);};
-import {Activity,ArrowRight,BookOpen,Clock3,FileText,Globe2,Home,Info,Link2,MapPin,Menu,Search,Shield,ShieldCheck,Sparkles,Upload,X} from 'lucide-react';
+import {Activity,ArrowRight,BookOpen,Clock3,FileText,Globe2,Home,Info,Link2,MapPin,Menu,Moon,Search,Sun,Shield,ShieldCheck,Sparkles,Upload,X} from 'lucide-react';
 
 const labels={
   English:{overview:'Overview',verify:'Verify a report',incidents:'Incident intelligence',history:'Report history',guide:'Awareness centre',claim:'Claim or message',analyse:'Analyse report'},
@@ -31,8 +32,15 @@ function Pill({children}) {
 function Heading({eyebrow,title,children}) {const tx=useTranslation();return <div className="section-title"><div><div className="eyebrow">{eyebrow}</div><h2>{tx(title)}</h2>{children&&<p>{tx(children)}</p>}</div></div>;}
 function Report({report}) {
   const tx=useTranslation();
+  const coverage=evidenceCoverage(report.sources||[]);
   return <div className="panel result-panel">
     <div className="result-heading"><div><Pill>{report.status}</Pill><h3>{tx('Verification report')}</h3><p>{report.id} · {new Date(report.createdAt).toLocaleString()}</p></div></div>
+    <div className="coverage-card">
+      <div className="coverage-heading"><b>{tx('Evidence coverage')}</b><strong>{coverage.percent}%</strong></div>
+      <div className="coverage-track" role="progressbar" aria-label={tx('Evidence coverage')} aria-valuenow={coverage.percent} aria-valuemin={0} aria-valuemax={100}><span style={{width:coverage.percent+'%'}}/></div>
+      <small>{coverage.count}/{coverage.required} {tx('distinct readable source hosts')}</small>
+      <small>{tx('This measures source availability, not the probability that a claim is true.')}</small>
+    </div>
     <div className="result-summary"><Info size={18}/><p>{tx(report.summary)}</p></div>
     <h4>{tx('Claim')}</h4><p className="report-claim">{report.claim}</p>
     {report.aiUsed&&<><h4>{tx('AI evidence assessment')}</h4><ul className="reason-list">{(report.evidence||[]).map((e,i)=><li key={i}>{e.id} · {e.relation} · {e.reason}</li>)}</ul></>}
@@ -112,6 +120,11 @@ function Guide({t}) {const tx=useTranslation();return <section><Heading eyebrow=
 export default function App() {
   const [page,setPage]=useState('overview'),[menu,setMenu]=useState(false),[language,setLanguage]=useState('English'),[demo,setDemo]=useState(false);
   const [reports,setReports]=useState([]),[groups,setGroups]=useState([]),[selected,setSelected]=useState(null),[error,setError]=useState('');
+  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('truthlayer-theme')==='dark'?'dark':'light';}catch{return 'light';}});
+  useEffect(()=>{
+    document.documentElement.dataset.theme=theme;
+    try{localStorage.setItem('truthlayer-theme',theme);}catch{}
+  },[theme]);
   const t=labels[language];
   const tx=text=>translate(language,text);
   async function refresh(){try{const data=await api('/api/reports');setReports(data.reports);setGroups(data.groups);setError('');}catch(e){setError(e.message);}}
@@ -122,7 +135,7 @@ export default function App() {
     <div className="sidebar-divider"/><label className="field-label">LANGUAGE<select className="language-select" value={language} onChange={e=>setLanguage(e.target.value)}>{Object.keys(labels).map(l=><option key={l}>{l}</option>)}</select></label>
     <div className="sidebar-bottom"><div className="status-box"><span className="status-dot"/><div><b>{tx('Local workspace')}</b><small>Human review required</small></div></div></div></aside>
     {menu&&<div className="scrim" onClick={()=>setMenu(false)}/>}
-    <main className="main-area"><header className="topbar"><button className="mobile-menu" aria-label="Open menu" onClick={()=>setMenu(true)}><Menu/></button><div className="breadcrumb">Workspace / <b>{t[page]}</b></div><div className="system-status">LOCAL WORKSPACE</div></header>
+    <main className="main-area"><header className="topbar"><button className="mobile-menu" aria-label="Open menu" onClick={()=>setMenu(true)}><Menu/></button><div className="breadcrumb">Workspace / <b>{t[page]}</b></div><div className="top-actions"><button className="theme-toggle" type="button" onClick={()=>setTheme(theme==='light'?'dark':'light')} aria-label={tx(theme==='light'?'Switch to night mode':'Switch to day mode')} title={tx(theme==='light'?'Switch to night mode':'Switch to day mode')}>{theme==='light'?<Moon size={18}/>:<Sun size={18}/>}<span>{tx(theme==='light'?'Night mode':'Day mode')}</span></button><div className="system-status">LOCAL WORKSPACE</div></div></header>
     <div className="page-wrap">{error&&<p role="alert">{error}</p>}{selected?<><button className="secondary-btn" onClick={()=>setSelected(null)}>{tx('Back to reports')}</button><Report report={selected}/></>:page==='verify'?<Verify language={language} t={t} onSaved={refresh} onLanguage={setLanguage} demo={demo}/>:page==='guide'?<Guide t={t}/>:<Dashboard page={page} t={t} reports={reports} groups={groups} navigate={navigate} select={setSelected}/>}</div>
     <footer className="footer"><span>© TruthLayer Intelligence</span><span>{tx('Human review required · Not an emergency alert service')}</span></footer></main></div></LanguageContext.Provider>;
 }

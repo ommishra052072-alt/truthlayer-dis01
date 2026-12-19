@@ -1,4 +1,11 @@
 const messages={
+  'Evidence coverage':['प्रमाण उपलब्धता','पुराव्यांची उपलब्धता'],
+  'distinct readable source hosts':['अलग पठनीय स्रोत डोमेन','वेगवेगळे वाचनीय स्रोत डोमेन'],
+  'This measures source availability, not the probability that a claim is true.':['यह स्रोतों की उपलब्धता मापता है, दावे के सच होने की संभावना नहीं।','हे स्रोतांची उपलब्धता मोजते, दावा खरा असण्याची शक्यता नाही.'],
+  'Switch to night mode':['रात्रि मोड चालू करें','रात्रीचा मोड सुरू करा'],
+  'Switch to day mode':['दिन मोड चालू करें','दिवसाचा मोड सुरू करा'],
+  'Night mode':['रात्रि मोड','रात्रीचा मोड'],
+  'Day mode':['दिन मोड','दिवसाचा मोड'],
   'Clarity when information':['जानकारी में स्पष्टता','माहितीमध्ये स्पष्टता'],
   'matters most.':['जब सबसे ज़रूरी हो।','जेव्हा सर्वाधिक गरज असते.'],
   'Review disaster claims and the evidence available to support them.':['आपदा संबंधी दावों और उनके प्रमाणों की समीक्षा करें।','आपत्तीविषयक दावे आणि त्यांचे पुरावे तपासा.'],
