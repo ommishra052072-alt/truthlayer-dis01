@@ -13,26 +13,14 @@ test('maps embeds require a dedicated browser key and valid coordinates',()=>{
   assert.equal(mapsEmbedKey({}),null);
 });
 
-test('map endpoints expose only availability until preview is requested',async()=>{
+test('removed map endpoints return 404',async()=>{
   const {apiMiddleware}=await import('./verify.mjs');
-  const previous=process.env.GOOGLE_MAPS_EMBED_API_KEY;
-  process.env.GOOGLE_MAPS_EMBED_API_KEY=key;
-  async function request(url) {
+  for(const url of ['/api/map-settings','/api/map-embed?lat=19&lon=72']) {
     let status,body;
     await apiMiddleware({url,method:'GET',headers:{host:'localhost'}},{
       writeHead(code){status=code;},end(data){body=JSON.parse(data);}
     },()=>{throw Error('Unexpected pass-through');});
-    return {status,body};
-  }
-  try {
-    const settings=await request('/api/map-settings');
-    assert.deepEqual(settings,{status:200,body:{googleMapsEmbedAvailable:true}});
-    assert.equal((await request('/api/map-embed?lat=91&lon=0')).status,400);
-    const preview=await request('/api/map-embed?lat=19&lon=72');
-    assert.equal(preview.status,200);
-    assert.equal(new URL(preview.body.url).searchParams.get('q'),'19,72');
-  } finally {
-    if(previous===undefined) delete process.env.GOOGLE_MAPS_EMBED_API_KEY;
-    else process.env.GOOGLE_MAPS_EMBED_API_KEY=previous;
+    assert.equal(status,404);
+    assert.deepEqual(body,{error:'Not found.'});
   }
 });

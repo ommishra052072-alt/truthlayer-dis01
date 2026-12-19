@@ -68,16 +68,11 @@ The shared password is intended for a small trusted demo. Use HTTPS and keep cre
 
 ## Demo
 
-Choose Demo scenario on the overview. Review the hypothetical claim, acknowledge the search notice and analyse it. Open Incident intelligence to inspect saved reports, filters and possible duplicate groups. Use only user-supplied coordinates for map links. Internet access is required for source retrieval.
+Choose Demo scenario on the overview. Review the hypothetical claim, acknowledge the search notice and analyse it. Open Incident intelligence to inspect saved reports, filters and possible duplicate groups. Internet access is required for source retrieval.
 
 
 ## Incident intelligence views
 
-Open Incident intelligence to explore saved, non-demo reports with valid user-supplied coordinates. Click a map marker or report in the list to inspect it. Reports at identical coordinates share a marker. The default map uses bundled country boundaries and works offline. Loading optional OpenStreetMap street tiles shares the viewed area with OpenStreetMap.
+Open Incident intelligence to select saved, non-demo reports and review their timelines. Related reports are grouped using the existing similarity heuristic. Dates describe submissions and sources and may differ from the actual incident time.
 
-Open a verification report to compare recorded source assessments across supporting, contradicting, contextual and unassessed columns. These are AI assessments when available and require human review. The timeline shows recorded submission and source dates, with related reports grouped using the existing similarity heuristic. These dates may differ from the actual incident time.
-## Maps
-
-The incident map uses bundled geographic boundaries by default. Select Street map to load OpenStreetMap tiles. This shares the viewed area with OpenStreetMap. Report locations are user-supplied and unverified. Use Pick on map in the verification form to set coordinates, then enter a location name.
-
-Open in Google Maps works without a key and opens the selected coordinates in Google Maps. For the optional embedded Google Maps preview, create a separate Google Maps Platform key, enable Maps Embed API, and restrict the key to that API and your website HTTP referrers. Set GOOGLE_MAPS_EMBED_API_KEY in the server environment or Render environment settings. Include the deployed hostname and any local development origins in the referrer restrictions. The preview key is visible to the browser by design. Never use a Gemini key for this setting. Previewing a location sends its coordinates to Google.
+Open a verification report to compare recorded source assessments across supporting, contradicting, contextual and unassessed columns. These are AI assessments when available and require human review.

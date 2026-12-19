@@ -1,9 +1,8 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {LocateFixed} from 'lucide-react';
-import MapPointPicker from './MapPointPicker.jsx';
 import {locationCoordinates,locationErrorMessage} from './location-utils.mjs';
 
-export default function LocationPicker({onLocation,onClear,hasCoordinates,coordinates,place,tx}) {
+export default function LocationPicker({onLocation,onClear,hasCoordinates,tx}) {
   const request=useRef(0);
   const [busy,setBusy]=useState(false),[error,setError]=useState(''),[accuracy,setAccuracy]=useState(null);
   useEffect(()=>()=>{request.current++;},[]);
@@ -30,7 +29,6 @@ export default function LocationPicker({onLocation,onClear,hasCoordinates,coordi
     request.current++;setBusy(false);setAccuracy(null);setError('');onClear();
   }
   return <div className="location-picker">
-    <MapPointPicker coordinates={coordinates} place={place} onLocation={onLocation} tx={tx}/>
     <div className="camera-actions">
       <button type="button" className="secondary-btn" onClick={locate} disabled={busy}><LocateFixed size={16}/> {tx(busy?'Getting location…':'Use my location')}</button>
       {(hasCoordinates||busy)&&<button type="button" className="secondary-btn" onClick={clear}>{tx('Clear coordinates')}</button>}

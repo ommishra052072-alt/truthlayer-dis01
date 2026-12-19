@@ -1,7 +1,6 @@
 import React,{useMemo,useState} from 'react';
 import {ExternalLink,Clock3} from 'lucide-react';
-import {locatedReports,comparisonRows,timelineEvents} from './intelligence-data.mjs';
-import IncidentMap from './IncidentMap.jsx';
+import {comparisonRows,timelineEvents} from './intelligence-data.mjs';
 
 function safeUrl(value) {
   try {const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null;} catch {return null;}
@@ -40,14 +39,13 @@ export function IncidentTimeline({reports,tx,includeDemo=false}) {
 export function IncidentWorkspace({reports,groups,onOpen,tx}) {
   const real=useMemo(()=>reports.filter(r=>!r.demo),[reports]);
   const [activeId,setActiveId]=useState('');
-  const active=real.find(r=>r.id===activeId)||locatedReports(real)[0]||real[0];
+  const active=real.find(r=>r.id===activeId)||real[0];
   const related=useMemo(()=>{
     if(!active) return [];
     const ids=groups.find(g=>g.includes(active.id))||[active.id];
     return real.filter(r=>ids.includes(r.id));
   },[active,groups,real]);
   return <div className="incident-workspace">
-    <IncidentMap reports={real} selectedId={active?.id} onSelect={setActiveId} onOpen={onOpen} tx={tx}/>
     <section className="panel intelligence-panel">
       <div className="panel-head"><div><b>{tx('Incident review')}</b><small>{tx('Select a report to review related records.')}</small></div></div>
       <div className="view-note">
