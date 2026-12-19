@@ -1,4 +1,11 @@
 const messages={
+  'Historical demo':['ऐतिहासिक डेमो','ऐतिहासिक प्रात्यक्षिक'],
+  'Use sample image':['नमूना चित्र चुनें','नमुना प्रतिमा वापरा'],
+  'Camera instructions':['कैमरा निर्देश','कॅमेरा सूचना'],
+  'Show sample card for camera':['कैमरे के लिए नमूना कार्ड दिखाएँ','कॅमेऱ्यासाठी नमुना कार्ड दाखवा'],
+  'Open the camera below and photograph this card on another screen or a printout. Then extract and review the text.':['नीचे कैमरा खोलें और दूसरे स्क्रीन या प्रिंट पर यह कार्ड खींचें। फिर पाठ निकालकर जाँचें।','खाली कॅमेरा उघडा आणि दुसऱ्या स्क्रीनवरील किंवा छापलेले कार्ड टिपा. मग मजकूर काढून तपासा.'],
+  'Download sample card':['नमूना कार्ड डाउनलोड करें','नमुना कार्ड डाउनलोड करा'],
+  'Historical reference':['ऐतिहासिक संदर्भ','ऐतिहासिक संदर्भ'],
   'Demo report saved':['डेमो रिपोर्ट सहेजी गई','प्रात्यक्षिक अहवाल जतन केला'],
   "Interactive incident map":["इंटरैक्टिव घटना मानचित्र","परस्परसंवादी घटना नकाशा"],
   "User-supplied locations · unverified":["उपयोगकर्ता के दिए स्थान · असत्यापित","वापरकर्त्यांनी दिलेली ठिकाणे · अप्रमाणित"],

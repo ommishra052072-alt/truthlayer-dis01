@@ -2,6 +2,8 @@ import React, {useEffect,useMemo,useState,useContext} from 'react';
 import './workspace.css';
 import {translate} from './translations.js';
 import CameraCapture from './CameraCapture.jsx';
+import {demoClaim,demoUrl,referenceUrl} from './demo-example.mjs';
+import demoCard from './assets/historical-demo.png';
 import LocationPicker from './LocationPicker.jsx';
 import {EvidenceComparison,IncidentTimeline,IncidentWorkspace} from './IncidentViews.jsx';
 const LanguageContext=React.createContext('English');
@@ -44,10 +46,29 @@ function Report({report}) {
 }
 function Verify({language,t,onSaved,onLanguage,demo}) {
   const tx=useTranslation();
-  const [type,setType]=useState('Text'),[content,setContent]=useState(demo?'A social post claims a road near the river is closed after heavy rain. Check the date and location before sharing.':''),[url,setUrl]=useState('');
+  const [type,setType]=useState('Text'),[content,setContent]=useState(demo?demoClaim:''),[url,setUrl]=useState(demo?demoUrl:'');
   const [file,setFile]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[report,setReport]=useState(null);
+  const [demoCamera,setDemoCamera]=useState(false);
   const [place,setPlace]=useState(''),[lat,setLat]=useState(''),[lon,setLon]=useState(''),[consent,setConsent]=useState(false);
   const choose=f=>{if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>5000000){setError('Choose a PNG, JPEG or WEBP image under 5 MB.');return;}setFile(f);setError('');};
+  async function loadDemoImage() {
+    setBusy(true);setError('');setReport(null);
+    try {
+      const response=await fetch(demoCard);
+      if(!response.ok) throw Error('Sample image could not be loaded.');
+      const blob=await response.blob();
+      choose(new File([blob],'historical-demo.png',{type:'image/png'}));
+      setType('Image');
+    } catch(e){setError(e.message);} finally{setBusy(false);}
+  }
+  function chooseDemoMode(mode) {
+    setDemoCamera(mode==='camera');
+    setError('');setReport(null);
+    if(mode==='text'){setContent(demoClaim);setType('Text');}
+    if(mode==='url'){setUrl(demoUrl);setType('URL');}
+    if(mode==='camera'){setFile(null);setType('Image');}
+    if(mode==='image') loadDemoImage();
+  }
   async function extract() {
     if(!file)return;setBusy(true);setError('');
     try {const data=await api('/api/ocr',{image:await fileData(file),language});setContent(data.text);setType('Text');}
@@ -62,6 +83,12 @@ function Verify({language,t,onSaved,onLanguage,demo}) {
     catch(e){setError(e.message);}finally{setBusy(false);}
   }
   return <section><Heading eyebrow="SUBMIT INFORMATION" title={t.verify}>Review claims using retrieved articles and optional AI analysis.</Heading>
+    {demo&&<section className="panel demo-guide">
+      <h3>{tx('Historical demo')}</h3><p>{demoClaim}</p>
+      <div className="camera-actions">{[['text','Text'],['url','URL'],['image','Use sample image'],['camera','Camera instructions']].map(([mode,label])=><button type="button" className="secondary-btn" key={mode} disabled={busy} onClick={()=>chooseDemoMode(mode)}>{tx(label)}</button>)}</div>
+      <details open={demoCamera||undefined}><summary>{tx('Show sample card for camera')}</summary><img src={demoCard} alt={demoClaim}/><p>{tx('Open the camera below and photograph this card on another screen or a printout. Then extract and review the text.')}</p><a href={demoCard} download="historical-demo.png">{tx('Download sample card')}</a></details>
+      <small>{tx('Historical reference')}: <a href={referenceUrl} target="_blank" rel="noreferrer">USGS</a></small>
+    </section>}
     <div className="verify-layout"><form className="panel verify-panel" onSubmit={submit}>
       <div className="panel-head"><div><b>{tx('New verification')}</b><small>{tx('Choose an input format')}</small></div><Pill>INPUT</Pill></div>
       <div className="tabs">{['Text','URL','Image'].map(v=><button type="button" key={v} className={type===v?'selected':''} onClick={()=>{setType(v);setError('');setReport(null);}}>{tx(v)}</button>)}</div>

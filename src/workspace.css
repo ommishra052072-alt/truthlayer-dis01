@@ -24,3 +24,12 @@
 .camera-capture .secondary-btn{justify-self:start}
 
 .location-picker{display:grid;gap:6px;margin:12px 0}
+
+.demo-guide { padding: 16px; margin-bottom: 16px; }
+.demo-guide h3 { margin: 0 0 8px; }
+.demo-guide p { line-height: 1.5; }
+.demo-guide details { margin: 12px 0; }
+.demo-guide summary { cursor: pointer; color: var(--blue); }
+.demo-guide img { display: block; width: min(100%, 600px); margin: 10px 0; border: 1px solid var(--line); border-radius: 8px; }
+.demo-guide a { color: var(--blue); }
+.demo-guide small { color: var(--muted); }
