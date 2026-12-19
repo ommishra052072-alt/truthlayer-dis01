@@ -22,3 +22,5 @@
 .camera-capture video{display:block;width:100%;max-height:320px;object-fit:contain;background:#101b2b;border-radius:8px}
 .camera-actions{display:flex;gap:8px;flex-wrap:wrap}
 .camera-capture .secondary-btn{justify-self:start}
+
+.location-picker{display:grid;gap:6px;margin:12px 0}

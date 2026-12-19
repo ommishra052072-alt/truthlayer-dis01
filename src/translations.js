@@ -89,6 +89,16 @@ const messages={
   ,"Camera preview could not start.":["कैमरा पूर्वावलोकन शुरू नहीं हुआ।", "कॅमेरा पूर्वदृश्य सुरू झाले नाही."]
   ,"Camera preview is not ready yet.":["कैमरा पूर्वावलोकन अभी तैयार नहीं है।", "कॅमेरा पूर्वदृश्य अजून तयार नाही."]
   ,"Camera capture failed.":["फोटो नहीं लिया जा सका।", "फोटो घेता आला नाही."]
+  ,"Use my location":["मेरा स्थान उपयोग करें", "माझे ठिकाण वापरा"]
+  ,"Getting location…":["स्थान प्राप्त हो रहा है…", "ठिकाण मिळवत आहे…"]
+  ,"Clear coordinates":["निर्देशांक हटाएँ", "निर्देशांक साफ करा"]
+  ,"Coordinates are saved with the report if you submit it. Enter a location name to include them.":["रिपोर्ट जमा करने पर निर्देशांक सहेजे जाते हैं। स्थान का नाम दर्ज करें।", "अहवाल सादर केल्यास निर्देशांक जतन होतात. ठिकाणाचे नाव द्या."]
+  ,"Estimated accuracy":["अनुमानित सटीकता", "अंदाजित अचूकता"]
+  ,"Location requires HTTPS or localhost and a supported browser.":["स्थान के लिए HTTPS या localhost और समर्थित ब्राउज़र चाहिए।", "ठिकाणासाठी HTTPS किंवा localhost आणि समर्थित ब्राउझर आवश्यक आहे."]
+  ,"Location permission was denied. Allow location in browser settings or enter coordinates manually.":["स्थान की अनुमति नहीं मिली। ब्राउज़र सेटिंग में अनुमति दें या निर्देशांक दर्ज करें।", "ठिकाणाची परवानगी नाकारली. ब्राउझर सेटिंगमध्ये परवानगी द्या किंवा निर्देशांक भरा."]
+  ,"Location is unavailable. Enter coordinates manually.":["स्थान उपलब्ध नहीं है। निर्देशांक दर्ज करें।", "ठिकाण उपलब्ध नाही. निर्देशांक भरा."]
+  ,"Location request timed out. Try again or enter coordinates manually.":["स्थान अनुरोध का समय समाप्त हुआ। फिर प्रयास करें या निर्देशांक दर्ज करें।", "ठिकाण मिळवण्याची वेळ संपली. पुन्हा प्रयत्न करा किंवा निर्देशांक भरा."]
+  ,"Could not get your location. Enter coordinates manually.":["स्थान नहीं मिल सका। निर्देशांक दर्ज करें।", "ठिकाण मिळाले नाही. निर्देशांक भरा."]
 };
 export function translate(language,text) {
   if(language==='English'||typeof text!=='string') return text;
