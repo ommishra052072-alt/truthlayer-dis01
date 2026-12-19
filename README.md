@@ -1,45 +1,89 @@
 # TruthLayer DIS01
 
-TruthLayer helps reviewers investigate disaster claims using retrieved articles, optional AI analysis and local report history. It is a research aid and cannot replace official emergency instructions.
+TruthLayer is a disaster-news claim review workspace. It retrieves related articles, compares available evidence with optional Gemini analysis, and saves explainable reports for human review.
 
-## Start on Windows
+**TruthLayer is a research aid.** Results are advisory and should never replace official emergency instructions.
 
-Install Node.js 24 LTS. Open PowerShell in the project folder and run
+## Quick start on Windows
+
+Install Node.js 24 LTS, then open PowerShell in the project folder.
 
 ```powershell
+cd D:\TruthLayer_DIS01_Project\TruthLayer_DIS01
 npm ci
 npm run dev
 ```
 
-Open the URL printed in PowerShell. The same command starts the interface and API. The server tries ports 5173 through 5183 without stopping other processes. To request a specific port use `npm run dev -- --port 5174`.
+Open the local URL printed in the terminal. The development command starts both the interface and API. It tries ports 5173–5183 if a port is occupied. Press Ctrl+C to stop it.
 
-## What works
+To request a specific port, run `npm run dev -- --port 5174`.
 
-- Text claims and public HTTPS article URLs search Bing News RSS for related articles, with GDELT and Google News RSS as fallbacks. Article extraction can fail on paywalls, blocked sites or redirects.
-- Screenshot OCR runs locally with bundled English, Hindi and Marathi Tesseract language data. Review the extracted text before submitting it. OCR cannot establish image authenticity.
-- Optional Google Gemini analysis compares readable article text and returns citations and uncertainty. The application requires at least two cited source hosts for a directional assessment. Different hosts can still repeat the same story, so human review remains essential.
-- Without an API key, sufficient readable evidence or a working provider, the result remains Unverified. There are no invented confidence scores.
-- SQLite stores reports in `data/truthlayer.sqlite`. Search, status filters, approximate duplicate grouping, chronology and user-supplied map coordinates are available in the workspace.
-- The language selector translates navigation, forms and common review labels. AI review can respond in the selected language when configured. Some technical labels and provider errors remain English.
+## Using TruthLayer
 
-## Optional AI configuration
+1. Choose **Verify a report** and select Text, URL or Image.
+2. For an image, upload a screenshot or open the camera, capture a photo, and extract its text. Review the text before submitting.
+3. Optionally add a location name and coordinates, or use the browser's location permission.
+4. Read the consent notice, confirm it, and select **Analyse report**.
+5. Review the status, evidence comparison, sources and uncertainty notes. Open **Report history** to revisit saved reports.
 
-Copy `.env.example` to `.env`, set `GEMINI_API_KEY` to your own key, and set `TRUTHLAYER_ENABLE_AI=true` to opt in. Optionally set `GEMINI_MODEL` to a model available to your account that supports Gemini structured outputs. The default is `gemini-3.5-flash-lite`. API calls may incur charges. Restart the server after editing the file.
+**Demo scenario** provides a historical example with text, a public article URL, a downloadable sample image and camera instructions. The demo is marked as such in history.
 
-Keep keys on the server. Never use a `VITE_` prefix for secrets. Search queries go to Bing, GDELT or Google News. When enabled, claim and retrieved article text go to Google Gemini. The form requests consent before submission. Avoid sensitive information.
+The incident workspace groups similar reports heuristically and shows recorded submission and source dates. Those dates can differ from the actual incident time. The day/night toggle is in the header.
 
-## Architecture
+## Verification and limitations
 
-- `src/App.jsx` and CSS provide the React workspace.
-- `server/verify.mjs` handles verification and local API routes.
-- `server/article.mjs` retrieves public HTTPS pages with DNS pinning, redirect validation and size limits.
-- `server/search.mjs` searches for article leads.
-- `server/analysis.mjs` performs optional structured AI review.
-- `server/ocr.mjs` extracts screenshot text.
-- `server/store.mjs` stores reports and groups similar claims.
-- `server/start.mjs` serves the built application and API.
+- Search uses Bing News RSS, then GDELT and Google News RSS where available. Results can be incomplete, blocked or unrelated.
+- Public HTTPS article retrieval has network, size and redirect checks. Paywalls and publisher restrictions can prevent extraction.
+- OCR runs locally on the server with bundled English, Hindi and Marathi language data. OCR cannot authenticate an image.
+- Optional Gemini analysis uses retrieved readable text. A directional assessment requires at least two cited source hosts and additional evidence checks. Different hosts can still repeat the same story.
+- Insufficient evidence, unavailable AI or missing configuration can leave a report **Unverified**. No confidence percentage is invented.
+- Language support covers navigation and common labels. Some provider messages and technical details remain in English.
 
-## Tests and production preview
+## Environment configuration
+
+Copy the example file locally if you want to enable AI.
+
+```powershell
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Edit `.env` in a text editor. Never commit it.
+
+| Variable | Purpose |
+| --- | --- |
+| `GEMINI_API_KEY` | Primary server-side Gemini key |
+| `GEMINI_BACKUP_API_KEY` | Optional fallback for selected primary API failures |
+| `TRUTHLAYER_ENABLE_AI` | Set to `true` to enable Gemini review |
+| `GEMINI_MODEL` | Model supporting structured output available to your account |
+| `TRUTHLAYER_DB` | Optional SQLite database path |
+| `PORT` | Production server port |
+| `TRUTHLAYER_REQUIRE_AUTH` | Set to `true` to require shared demo access |
+| `TRUTHLAYER_USERNAME` / `TRUTHLAYER_PASSWORD` | Shared demo credentials |
+| `TRUTHLAYER_ALLOWED_HOSTS` | Comma-separated additional trusted hostnames |
+
+Restart the server after editing environment settings. API usage may incur charges. Keep keys out of source code and never prefix secrets with `VITE_`.
+
+Search queries are sent to search providers. When AI is enabled, the claim and retrieved article text can be sent to Google Gemini. Avoid sensitive information. Reports are stored in SQLite, normally at `data/truthlayer.sqlite`.
+
+## Project structure
+
+```text
+src/                  React interface, styles and translations
+server/
+  dev.mjs             Development server and port selection
+  start.mjs           Production HTTP server
+  verify.mjs          Verification API and report workflow
+  search.mjs          Article search and relevance filtering
+  article.mjs         Safe public article retrieval
+  analysis.mjs        Optional Gemini evidence analysis
+  ocr.mjs             Image text extraction
+  store.mjs           SQLite storage and similar-report grouping
+  auth.mjs            Shared demo access protection
+  *.test.mjs          Automated tests
+Dockerfile            Container build
+```
+
+## Tests and production
 
 ```powershell
 npm test
@@ -47,32 +91,25 @@ npm run build
 npm start
 ```
 
-Open http://127.0.0.1:4173 for the production server. `npm start` builds first. Set `PORT` to change its port. `TRUTHLAYER_DB` can point to a writable SQLite file. Node's SQLite module may print an experimental warning.
+Open http://127.0.0.1:4173 unless you configured another port. `npm start` builds first. Node may print an experimental SQLite warning.
 
-## Deployment
+## Render deployment
 
-The included Dockerfile builds a local container. Build with `docker build -t truthlayer .` and run with `docker run --rm -p 127.0.0.1:4173:4173 -v truthlayer-data:/app/data truthlayer`. Supply secrets through your deployment's secret manager or an environment file. Keep the database volume private and backed up.
+Create a Docker Web Service from the private GitHub repository. Set these values in Render's environment settings.
 
-For a trusted reverse proxy, set `TRUTHLAYER_ALLOWED_HOSTS` to a comma-separated list of hostnames. The production server accepts localhost by default.
+- `TRUTHLAYER_USERNAME` and `TRUTHLAYER_PASSWORD` for demo access. Use a unique password of at least 16 characters.
+- `GEMINI_API_KEY` and `TRUTHLAYER_ENABLE_AI=true` if AI review is desired.
+- `TRUTHLAYER_DB=/app/data/truthlayer.sqlite` for the container database location.
 
-### Render protected demo
+Use `/healthz` as the health check. Render supplies the port and hostname. Attach a persistent disk at `/app/data` if durable reports are required. Without persistent storage, reports can be lost on restart or redeploy.
 
-Create a Docker Web Service from the private GitHub repository. Render supplies the public hostname and PORT. The server requires a password on Render and accepts the Render hostname automatically. Set the following in the Render environment settings.
+The shared password is intended for a small trusted demo. A public multi-user deployment needs individual accounts, authorization, isolation, monitoring and a privacy review.
 
-- `TRUTHLAYER_USERNAME` to a reviewer name and `TRUTHLAYER_PASSWORD` to a unique random password of at least 16 characters.
-- `GEMINI_API_KEY` to your key and `TRUTHLAYER_ENABLE_AI` to `true` if you want AI review. Store the key as a secret.
-- `TRUTHLAYER_DB` to `/app/data/truthlayer.sqlite`. Attach a persistent disk mounted at `/app/data` for durable reports. Render persistent disks require paid compute. Free services lose local SQLite data on restart or redeploy.
-- Use `/healthz` as the health check path. The health endpoint contains no report data.
+### Local Docker
 
-The shared password is intended for a small trusted demo. Use HTTPS and keep credentials private. Everyone with access can read all reports. A public multi-user release needs individual accounts, authorization, per-user isolation, durable quotas, monitoring and a privacy review. Never commit secrets. For other reverse proxies set `TRUTHLAYER_ALLOWED_HOSTS` to the accepted hostname and `TRUTHLAYER_REQUIRE_AUTH=true` to require protection.
+```powershell
+docker build -t truthlayer .
+docker run --rm -p 127.0.0.1:4173:4173 -v truthlayer-data:/app/data truthlayer
+```
 
-## Demo
-
-Choose Demo scenario on the overview. Review the hypothetical claim, acknowledge the search notice and analyse it. Open Incident intelligence to inspect saved reports, filters and possible duplicate groups. Internet access is required for source retrieval.
-
-
-## Incident intelligence views
-
-Open Incident intelligence to select saved, non-demo reports and review their timelines. Related reports are grouped using the existing similarity heuristic. Dates describe submissions and sources and may differ from the actual incident time.
-
-Open a verification report to compare recorded source assessments across supporting, contradicting, contextual and unassessed columns. These are AI assessments when available and require human review.
+Open http://127.0.0.1:4173. Supply optional settings through your deployment's secret manager or a private environment file. Keep the database volume private and backed up.
