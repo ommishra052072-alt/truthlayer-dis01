@@ -55,7 +55,16 @@ The included Dockerfile builds a local container. Build with `docker build -t tr
 
 For a trusted reverse proxy, set `TRUTHLAYER_ALLOWED_HOSTS` to a comma-separated list of hostnames. The production server accepts localhost by default.
 
-The application is intended for a trusted local workspace. It limits concurrent analysis and request frequency locally. Before exposing it publicly, add authentication, authorization, per-user data isolation, durable request quotas, HTTPS, monitoring and a privacy review. The report API currently exposes all local reports to clients that can reach it.
+### Render protected demo
+
+Create a Docker Web Service from the private GitHub repository. Render supplies the public hostname and PORT. The server requires a password on Render and accepts the Render hostname automatically. Set the following in the Render environment settings.
+
+- `TRUTHLAYER_USERNAME` to a reviewer name and `TRUTHLAYER_PASSWORD` to a unique random password of at least 16 characters.
+- `GEMINI_API_KEY` to your key and `TRUTHLAYER_ENABLE_AI` to `true` if you want AI review. Store the key as a secret.
+- `TRUTHLAYER_DB` to `/app/data/truthlayer.sqlite`. Attach a persistent disk mounted at `/app/data` for durable reports. Render persistent disks require paid compute. Free services lose local SQLite data on restart or redeploy.
+- Use `/healthz` as the health check path. The health endpoint contains no report data.
+
+The shared password is intended for a small trusted demo. Use HTTPS and keep credentials private. Everyone with access can read all reports. A public multi-user release needs individual accounts, authorization, per-user isolation, durable quotas, monitoring and a privacy review. Never commit secrets. For other reverse proxies set `TRUTHLAYER_ALLOWED_HOSTS` to the accepted hostname and `TRUTHLAYER_REQUIRE_AUTH=true` to require protection.
 
 ## Demo
 
