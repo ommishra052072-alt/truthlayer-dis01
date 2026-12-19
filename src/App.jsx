@@ -23,7 +23,11 @@ async function api(path,body) {
 function fileData(file) {
   return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(Error('Cannot read image.'));reader.readAsDataURL(file);});
 }
-function Pill({children}) {const tx=useTranslation();return <span className="pill amber">{tx(children)}</span>;}
+function Pill({children}) {
+  const tx=useTranslation();
+  const tone=children==="Supported"?"green":children==="Contradicted"?"red":children==="Unverified"||children==="Mixed"?"amber":"blue";
+  return <span className={"pill "+tone}>{tx(children)}</span>;
+}
 function Heading({eyebrow,title,children}) {const tx=useTranslation();return <div className="section-title"><div><div className="eyebrow">{eyebrow}</div><h2>{tx(title)}</h2>{children&&<p>{tx(children)}</p>}</div></div>;}
 function Report({report}) {
   const tx=useTranslation();
