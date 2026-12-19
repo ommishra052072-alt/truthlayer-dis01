@@ -1,0 +1,82 @@
+const messages={
+  'Clarity when information':['जानकारी में स्पष्टता','माहितीमध्ये स्पष्टता'],
+  'matters most.':['जब सबसे ज़रूरी हो।','जेव्हा सर्वाधिक गरज असते.'],
+  'Review disaster claims and the evidence available to support them.':['आपदा संबंधी दावों और उनके प्रमाणों की समीक्षा करें।','आपत्तीविषयक दावे आणि त्यांचे पुरावे तपासा.'],
+  'Demo scenario':['उदाहरण देखें','उदाहरण पाहा'],
+  'Workspace activity':['कार्यस्थान की गतिविधि','कार्यस्थळावरील घडामोडी'],
+  'Reports are stored locally. Locations and duplicate groups require review.':['रिपोर्ट स्थानीय रूप से सहेजी जाती हैं। स्थान और समान रिपोर्ट की समीक्षा ज़रूरी है।','अहवाल स्थानिक पातळीवर जतन होतात. स्थाने आणि समान अहवाल तपासणे आवश्यक आहे.'],
+  'Reports':['रिपोर्ट','अहवाल'],
+  'Possible duplicate groups':['संभावित समान रिपोर्ट समूह','संभाव्य समान अहवाल गट'],
+  'Unverified':['असत्यापित','अप्रमाणित'],
+  'Supported':['समर्थित','समर्थित'],
+  'Contradicted':['खंडित','खंडित'],
+  'Mixed':['मिश्रित','मिश्र पुरावे'],
+  'Locations supplied':['दिए गए स्थान','दिलेली ठिकाणे'],
+  'Local workspace':['स्थानीय कार्यस्थान','स्थानिक कार्यस्थळ'],
+  'Search reports...':['रिपोर्ट खोजें...','अहवाल शोधा...'],
+  'All statuses':['सभी स्थितियाँ','सर्व स्थिती'],
+  'No matching reports':['कोई मेल खाती रिपोर्ट नहीं','जुळणारे अहवाल नाहीत'],
+  'Location maps':['स्थान के नक्शे','ठिकाणांचे नकाशे'],
+  'Coordinates are supplied by users and are unverified.':['निर्देशांक उपयोगकर्ताओं ने दिए हैं और असत्यापित हैं।','निर्देशांक वापरकर्त्यांनी दिले आहेत आणि अप्रमाणित आहेत.'],
+  'No similar reports grouped yet.':['अभी कोई समान रिपोर्ट समूह नहीं है।','अजून समान अहवालांचा गट नाही.'],
+  'User supplied':['उपयोगकर्ता द्वारा दिया गया','वापरकर्त्याने दिलेले'],
+  'Show OpenStreetMap (shares coordinates)':['OpenStreetMap दिखाएँ (निर्देशांक साझा होंगे)','OpenStreetMap दाखवा (निर्देशांक सामायिक होतील)'],
+  'Hide map':['नक्शा छिपाएँ','नकाशा लपवा'],
+  'New verification':['नई जाँच','नवीन पडताळणी'],
+  'Choose an input format':['इनपुट का प्रकार चुनें','माहितीचा प्रकार निवडा'],
+  'Text':['पाठ','मजकूर'],
+  'URL':['यूआरएल','यूआरएल'],
+  'Image':['चित्र','प्रतिमा'],
+  'Article URL':['लेख का यूआरएल','लेखाची लिंक'],
+  'Public HTTPS pages only. Some publishers block extraction.':['केवल सार्वजनिक HTTPS पृष्ठ। कुछ प्रकाशक सामग्री निकालने से रोकते हैं।','फक्त सार्वजनिक HTTPS पृष्ठे. काही प्रकाशक मजकूर काढण्यास प्रतिबंध करतात.'],
+  'Choose or drop a screenshot':['स्क्रीनशॉट चुनें या यहाँ छोड़ें','स्क्रीनशॉट निवडा किंवा येथे टाका'],
+  'Extract text for review':['समीक्षा के लिए पाठ निकालें','तपासणीसाठी मजकूर काढा'],
+  'OCR runs locally. Review extracted text before submitting. OCR cannot authenticate images.':['OCR स्थानीय रूप से चलता है। भेजने से पहले पाठ जाँचें। OCR चित्र की प्रामाणिकता सिद्ध नहीं करता।','OCR स्थानिक पातळीवर चालते. पाठवण्यापूर्वी मजकूर तपासा. OCR प्रतिमेची सत्यता सिद्ध करत नाही.'],
+  'Report language':['रिपोर्ट की भाषा','अहवालाची भाषा'],
+  'Optional incident location':['वैकल्पिक घटना स्थान','ऐच्छिक घटना ठिकाण'],
+  'Location name':['स्थान का नाम','ठिकाणाचे नाव'],
+  'Latitude':['अक्षांश','अक्षांश'],
+  'Longitude':['देशांतर','रेखांश'],
+  'Optional':['वैकल्पिक','ऐच्छिक'],
+  'I agree to send the claim to search providers and, if configured, Google Gemini. The report is saved in this local database.':['मैं दावा खोज सेवाओं और सक्षम होने पर Google Gemini को भेजने से सहमत हूँ। रिपोर्ट स्थानीय डेटाबेस में सहेजी जाएगी।','मी दावा शोध सेवांना आणि सक्षम असल्यास Google Gemini ला पाठवण्यास सहमत आहे. अहवाल स्थानिक डेटाबेसमध्ये जतन होईल.'],
+  'Analyse report':['रिपोर्ट का विश्लेषण करें','अहवालाचे विश्लेषण करा'],
+  'Processing…':['प्रक्रिया जारी है…','प्रक्रिया सुरू आहे…'],
+  'Verification pipeline':['जाँच प्रक्रिया','पडताळणी प्रक्रिया'],
+  'Evidence and uncertainty':['प्रमाण और अनिश्चितता','पुरावे आणि अनिश्चितता'],
+  'Validate input':['इनपुट जाँचें','माहिती तपासा'],
+  'Retrieve related articles':['संबंधित लेख खोजें','संबंधित लेख शोधा'],
+  'Compare readable sources with optional AI':['उपलब्ध होने पर AI से स्रोतों की तुलना करें','उपलब्ध असल्यास AI ने स्रोतांची तुलना करा'],
+  'Save review report':['समीक्षा रिपोर्ट सहेजें','तपासणी अहवाल जतन करा'],
+  'Without sufficient independent evidence or an API key, results remain Unverified.':['पर्याप्त स्वतंत्र प्रमाण या API कुंजी के बिना परिणाम असत्यापित रहते हैं।','पुरेसे स्वतंत्र पुरावे किंवा API की नसल्यास निकाल अप्रमाणित राहतात.'],
+  'Verification report':['जाँच रिपोर्ट','पडताळणी अहवाल'],
+  'No confidence score':['विश्वास स्कोर उपलब्ध नहीं','विश्वास गुण उपलब्ध नाहीत'],
+  'Claim':['दावा','दावा'],
+  'AI evidence assessment':['AI प्रमाण मूल्यांकन','AI पुरावा मूल्यांकन'],
+  'Uncertainty and review notes':['अनिश्चितता और समीक्षा टिप्पणियाँ','अनिश्चितता आणि तपासणी नोंदी'],
+  'Source timeline':['स्रोत समयरेखा','स्रोत कालरेषा'],
+  'No sources retrieved.':['कोई स्रोत नहीं मिला।','कोणताही स्रोत मिळाला नाही.'],
+  'AI assessments require human review. Follow official emergency guidance.':['AI मूल्यांकन की मानव समीक्षा आवश्यक है। आधिकारिक आपातकालीन निर्देश मानें।','AI मूल्यांकनाची मानवी तपासणी आवश्यक आहे. अधिकृत आपत्कालीन सूचना पाळा.'],
+  'Back to reports':['रिपोर्ट पर वापस जाएँ','अहवालांकडे परत जा'],
+  'Source dates, independence and context require human review.':['स्रोतों की तारीख, स्वतंत्रता और संदर्भ की मानव समीक्षा ज़रूरी है।','स्रोतांच्या तारखा, स्वतंत्रता आणि संदर्भ मानवी तपासणीने पडताळा.'],
+  'AI analysis is not enabled or configured.':['AI विश्लेषण सक्षम या कॉन्फ़िगर नहीं है।','AI विश्लेषण सक्षम किंवा संरचित केलेले नाही.'],
+  'AI analysis was unavailable.':['AI विश्लेषण उपलब्ध नहीं था।','AI विश्लेषण उपलब्ध नव्हते.'],
+  'Fewer than two readable source articles were retrieved.':['दो से कम स्रोत लेख पढ़े जा सके।','दोनपेक्षा कमी स्रोत लेख वाचता आले.'],
+  'Article search returned related articles for review.':['समीक्षा के लिए संबंधित लेख मिले।','तपासणीसाठी संबंधित लेख मिळाले.'],
+  'Retrieved related Google News RSS headlines. Their articles have not been independently checked.':['संबंधित Google News शीर्षक मिले। लेखों की स्वतंत्र जाँच नहीं हुई।','संबंधित Google News मथळे मिळाले. लेख स्वतंत्रपणे तपासलेले नाहीत.'],
+  'News search is unavailable. No evidence could be retrieved.':['समाचार खोज उपलब्ध नहीं है। कोई प्रमाण नहीं मिला।','बातम्या शोध उपलब्ध नाही. कोणताही पुरावा मिळाला नाही.'],
+  'The submitted article could not be retrieved safely.':['भेजा गया लेख सुरक्षित रूप से प्राप्त नहीं हो सका।','दिलेला लेख सुरक्षितपणे मिळवता आला नाही.'],
+  'The news feed returned no related headlines.':['समाचार स्रोत से संबंधित शीर्षक नहीं मिले।','बातम्या स्रोताकडून संबंधित मथळे मिळाले नाहीत.'],
+  'Human review required · Not an emergency alert service':['मानव समीक्षा आवश्यक · आपातकालीन चेतावनी सेवा नहीं','मानवी तपासणी आवश्यक · आपत्कालीन सूचना सेवा नाही']
+  ,'Check the original source':['मूल स्रोत जाँचें','मूळ स्रोत तपासा']
+  ,'Check the date and location':['तारीख और स्थान जाँचें','तारीख आणि ठिकाण तपासा']
+  ,'Look for independent confirmation':['स्वतंत्र पुष्टि खोजें','स्वतंत्र पुष्टी शोधा']
+  ,'Treat urgent wording with caution':['जल्दबाज़ी वाली भाषा से सावधान रहें','तातडीच्या भाषेकडे सावधपणे पाहा']
+  ,'Protect personal information':['निजी जानकारी सुरक्षित रखें','वैयक्तिक माहिती सुरक्षित ठेवा']
+  ,'Follow official emergency instructions':['आधिकारिक आपातकालीन निर्देश मानें','अधिकृत आपत्कालीन सूचना पाळा']
+  ,'Check original sources, dates and locations before sharing.':['साझा करने से पहले मूल स्रोत, तारीख और स्थान जाँचें।','सामायिक करण्यापूर्वी मूळ स्रोत, तारखा आणि ठिकाणे तपासा.']
+  ,'Review original publications and official guidance. A repeated claim alone does not establish truth.':['मूल प्रकाशन और आधिकारिक निर्देश जाँचें। दावे का दोहराव सत्य सिद्ध नहीं करता।','मूळ प्रकाशने आणि अधिकृत सूचना तपासा. दावा पुन्हा सांगितल्याने सत्य सिद्ध होत नाही.']
+};
+export function translate(language,text) {
+  if(language==='English'||typeof text!=='string') return text;
+  return messages[text]?.[language==='Hindi'?0:1]||text;
+}
