@@ -1,4 +1,6 @@
 const messages={
+  'Source review':['स्रोत समीक्षा','स्रोत समीक्षा'],
+  'Evidence trail':['प्रमाण क्रम','पुराव्यांचा मागोवा'],
   'Evidence coverage':['प्रमाण उपलब्धता','पुराव्यांची उपलब्धता'],
   'distinct readable source hosts':['अलग पठनीय स्रोत डोमेन','वेगवेगळे वाचनीय स्रोत डोमेन'],
   'This measures source availability, not the probability that a claim is true.':['यह स्रोतों की उपलब्धता मापता है, दावे के सच होने की संभावना नहीं।','हे स्रोतांची उपलब्धता मोजते, दावा खरा असण्याची शक्यता नाही.'],
