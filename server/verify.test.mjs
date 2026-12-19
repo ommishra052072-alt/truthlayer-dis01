@@ -17,7 +17,7 @@ test('parses only HTTPS headline links', () => {
 test('retrieval failure remains unverified without invented sources', async () => {
   const result=await verify({inputType:'text',content:'Flood report'},async()=>{throw Error('offline');});
   assert.equal(result.status,'Unverified');
-  assert.equal(result.confidence,null);
+  assert.equal('confidence' in result,false);
   assert.deepEqual(result.sources,[]);
 });
 test('retrieved headlines remain unverified', async () => {

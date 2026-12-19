@@ -49,7 +49,6 @@ const messages={
   'Save review report':['समीक्षा रिपोर्ट सहेजें','तपासणी अहवाल जतन करा'],
   'Without sufficient independent evidence or an API key, results remain Unverified.':['पर्याप्त स्वतंत्र प्रमाण या API कुंजी के बिना परिणाम असत्यापित रहते हैं।','पुरेसे स्वतंत्र पुरावे किंवा API की नसल्यास निकाल अप्रमाणित राहतात.'],
   'Verification report':['जाँच रिपोर्ट','पडताळणी अहवाल'],
-  'No confidence score':['विश्वास स्कोर उपलब्ध नहीं','विश्वास गुण उपलब्ध नाहीत'],
   'Claim':['दावा','दावा'],
   'AI evidence assessment':['AI प्रमाण मूल्यांकन','AI पुरावा मूल्यांकन'],
   'Uncertainty and review notes':['अनिश्चितता और समीक्षा टिप्पणियाँ','अनिश्चितता आणि तपासणी नोंदी'],

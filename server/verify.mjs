@@ -79,7 +79,7 @@ export async function verify(body, fetcher = fetch, articleFetcher = fetchArticl
   const location=body.location && typeof body.location.name==='string' && body.location.name.trim()
     ? {name:body.location.name.trim().slice(0,100),lat:Number(body.location.lat),lon:Number(body.location.lon)} : null;
   if(location && (body.location.lat==null || body.location.lon==null || String(body.location.lat).trim()==='' || String(body.location.lon).trim()==='' || !Number.isFinite(location.lat) || !Number.isFinite(location.lon) || Math.abs(location.lat)>90 || Math.abs(location.lon)>180)) { delete location.lat; delete location.lon; }
-  return {id:`RPT-${randomUUID()}`, claim:(review?.claim||claim).slice(0,4000), status:review?.status||'Unverified', confidence:null,
+  return {id:`RPT-${randomUUID()}`, claim:(review?.claim||claim).slice(0,4000), status:review?.status||'Unverified',
     summary:review?.summary||retrieval, reasons:[...reasons,...(review?.uncertainty||[])], sources:publicSources, evidence,
     aiUsed:!!review, language, location, demo:body.demo===true, createdAt:new Date().toISOString()};
 }

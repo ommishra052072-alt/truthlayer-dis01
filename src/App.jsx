@@ -26,7 +26,7 @@ function Heading({eyebrow,title,children}) {const tx=useTranslation();return <di
 function Report({report}) {
   const tx=useTranslation();
   return <div className="panel result-panel">
-    <div className="result-heading"><div><Pill>{report.status}</Pill><h3>{tx('Verification report')}</h3><p>{report.id} · {new Date(report.createdAt).toLocaleString()}</p></div><div className="result-score">—<small>{tx('No confidence score')}</small></div></div>
+    <div className="result-heading"><div><Pill>{report.status}</Pill><h3>{tx('Verification report')}</h3><p>{report.id} · {new Date(report.createdAt).toLocaleString()}</p></div></div>
     <div className="result-summary"><Info size={18}/><p>{tx(report.summary)}</p></div>
     <h4>{tx('Claim')}</h4><p className="report-claim">{report.claim}</p>
     {report.aiUsed&&<><h4>{tx('AI evidence assessment')}</h4><ul className="reason-list">{(report.evidence||[]).map((e,i)=><li key={i}>{e.id} · {e.relation} · {e.reason}</li>)}</ul></>}
