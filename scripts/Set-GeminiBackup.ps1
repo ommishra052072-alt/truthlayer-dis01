@@ -15,7 +15,7 @@ try {
     $key = $key.Trim().Trim([char]0xFEFF, [char]0x200B).Trim()
     $key = $key -replace '(?i)^(?:export\s+)?(?:GEMINI_BACKUP_API_KEY|GEMINI_API_KEY|GOOGLE_API_KEY)\s*=\s*', ''
     $key = $key.Trim().Trim([char]34, [char]39).Trim()
-    if ($key -notmatch '^[A-Za-z0-9_-]{20,200}$') {
+    if ($key -notmatch '^[A-Za-z0-9_.-]{20,200}$') {
         throw 'The copied value is not a single API key. In Google AI Studio, use the Copy button beside the key, then retry. Nothing was saved.'
     }
     $content = if (Test-Path -LiteralPath $envPath) { [IO.File]::ReadAllText($envPath) } else { '' }
