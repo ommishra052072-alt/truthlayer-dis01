@@ -9,7 +9,7 @@ const root=fileURLToPath(new URL('../dist/',import.meta.url));
 const env=fileURLToPath(new URL('../.env',import.meta.url));
 if(existsSync(env)) process.loadEnvFile(env);
 if(!existsSync(resolve(root,'index.html'))) throw Error('Run npm run build first.');
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'};
+const types={'.json':'application/json; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon'};
 const access=createAccessControl({...process.env,TRUTHLAYER_REQUIRE_AUTH:process.env.RENDER_EXTERNAL_HOSTNAME?'true':process.env.TRUTHLAYER_REQUIRE_AUTH});
 const allowedHosts=new Set(['localhost','127.0.0.1','[::1]',...(process.env.RENDER_EXTERNAL_HOSTNAME?[process.env.RENDER_EXTERNAL_HOSTNAME.toLowerCase()]:[]),...(process.env.TRUTHLAYER_ALLOWED_HOSTS||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean)]);
 http.createServer((req,res)=>{

@@ -1,79 +1,14 @@
-import React,{useEffect,useMemo,useRef,useState} from 'react';
-import L from 'leaflet';
-import {feature} from 'topojson-client';
-import atlas from 'world-atlas/countries-110m.json';
-import 'leaflet/dist/leaflet.css';
-import {MapPin,ExternalLink,Clock3} from 'lucide-react';
-import {locatedReports,locationGroups,comparisonRows,timelineEvents} from './intelligence-data.mjs';
+import React,{useMemo,useState} from 'react';
+import {ExternalLink,Clock3} from 'lucide-react';
+import {locatedReports,comparisonRows,timelineEvents} from './intelligence-data.mjs';
+import IncidentMap from './IncidentMap.jsx';
 
-const countries=feature(atlas,atlas.objects.countries);
-countries.features=countries.features.filter(c=>c.id!=='010');
 function safeUrl(value) {
   try {const u=new URL(value);return ['https:','http:'].includes(u.protocol)?u.href:null;} catch {return null;}
 }
 function SourceLink({source}) {
   const href=safeUrl(source?.url);
   return href?<a href={href} target="_blank" rel="noreferrer">{source.name||href} <ExternalLink size={13}/></a>:<span>{source?.name||'Source'}</span>;
-}
-export function IncidentMap({reports,selectedId,onSelect,onOpen,tx}) {
-  const container=useRef(null),map=useRef(null),markers=useRef(null),tiles=useRef(null);
-  const points=useMemo(()=>locatedReports(reports),[reports]);
-  const [street,setStreet]=useState(false);
-  const choose=useRef(onSelect);
-  useEffect(()=>{choose.current=onSelect;},[onSelect]);
-  useEffect(()=>{
-    const instance=L.map(container.current,{minZoom:1,maxZoom:18,worldCopyJump:false}).setView([20,0],2);
-    map.current=instance;
-    L.geoJSON(countries,{style:{color:'#74959e',weight:0.7,fillColor:'#b4d4c9',fillOpacity:1},interactive:false}).addTo(instance);
-    markers.current=L.layerGroup().addTo(instance);
-    const observer=new ResizeObserver(()=>instance.invalidateSize());
-    observer.observe(container.current);
-    return ()=>{observer.disconnect();instance.remove();map.current=null;markers.current=null;tiles.current=null;};
-  },[]);
-  useEffect(()=>{
-    const instance=map.current;
-    if(!instance) return;
-    instance.setMaxZoom(street?18:8);
-    if(street) {
-      tiles.current=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-        attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:19
-      }).addTo(instance);
-    } else if(tiles.current) {tiles.current.remove();tiles.current=null;}
-    return ()=>{if(tiles.current){tiles.current.remove();tiles.current=null;}};
-  },[street]);
-  useEffect(()=>{
-    const instance=map.current,layer=markers.current;
-    if(!instance||!layer) return;
-    layer.clearLayers();
-    for(const group of locationGroups(points)) {
-      const r=group[0], active=group.some(item=>item.id===selectedId);
-      const icon=L.divIcon({className:'incident-pin'+(active?' is-selected':''),html:group.length>1?'<b>'+group.length+'</b>':'<span></span>',iconSize:[22,22],iconAnchor:[11,11]});
-      L.marker([r.location.lat,r.location.lon],{icon,title:r.location.name||r.claim||'Report',keyboard:true})
-        .on('click',()=>choose.current(r.id)).addTo(layer);
-    }
-  },[points,selectedId]);
-  useEffect(()=>{
-    const instance=map.current;
-    if(!instance) return;
-    if(points.length) instance.fitBounds(L.latLngBounds(points.map(r=>[r.location.lat,r.location.lon])),{padding:[28,28],maxZoom:8});
-    else instance.setView([20,0],2);
-  },[points]);
-  const selected=points.find(r=>r.id===selectedId);
-  function focus(r) {
-    onSelect(r.id);
-    map.current?.setView([r.location.lat,r.location.lon],Math.max(map.current.getZoom(),7));
-  }
-  return <section className="panel intelligence-panel">
-    <div className="panel-head"><div><b>{tx('Interactive incident map')}</b><small>{tx('User-supplied locations · unverified')}</small></div><MapPin size={19}/></div>
-    <div ref={container} className="incident-map" aria-label={tx('Interactive incident map')}/>
-    <div className="map-controls">
-      <button type="button" className="secondary-btn" onClick={()=>setStreet(!street)} aria-pressed={street}>{tx(street?'Hide street tiles':'Load street tiles')}</button>
-      <small>{tx('Street tiles share the viewed area with OpenStreetMap.')}</small>
-    </div>
-    {!points.length?<p className="view-note">{tx('No reports have valid coordinates yet. Add a location when submitting a report to show it here.')}</p>:
-      <div className="map-report-list">{points.map(r=><button type="button" key={r.id} className={r.id===selectedId?'chosen':''} onClick={()=>focus(r)}><MapPin size={15}/> {r.location.name||r.id} · {new Date(r.createdAt).toLocaleDateString()}</button>)}</div>}
-    {selected&&<div className="map-selection"><b>{selected.location.name}</b><p>{selected.claim}</p><button type="button" className="secondary-btn" onClick={()=>onOpen(selected)}>{tx('Open report')}</button></div>}
-  </section>;
 }
 export function EvidenceComparison({report,tx}) {
   const rows=comparisonRows(report);

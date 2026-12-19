@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import {mapsEmbedKey,mapsEmbedUrl} from './maps.mjs';
 import { fetchArticle } from './article.mjs';
 import { analyse } from './analysis.mjs';
 import { extractImage } from './ocr.mjs';
@@ -85,11 +86,21 @@ export async function verify(body, fetcher = fetch, articleFetcher = fetchArticl
 }
 export async function apiMiddleware(req,res,next) {
   const path=req.url?.split('?')[0];
-  if (!['/api/verify','/api/ocr','/api/reports'].includes(path)) return next();
+  if (!['/api/verify','/api/ocr','/api/reports','/api/map-settings','/api/map-embed'].includes(path)) return next();
   const send = (status,data) => { res.writeHead(status, {'Content-Type':'application/json','Cache-Control':'no-store'}); res.end(JSON.stringify(data)); };
   if(req.headers.origin) {
     try { if(new URL(req.headers.origin).host!==req.headers.host) return send(403,{error:'Cross-origin requests are blocked.'}); }
     catch {return send(403,{error:'Invalid origin.'});}
+  }
+  if(path==='/api/map-settings') {
+    return req.method==='GET'?send(200,{googleMapsEmbedAvailable:!!mapsEmbedKey()}):send(405,{error:'Use GET.'});
+  }
+  if(path==='/api/map-embed') {
+    if(req.method!=='GET') return send(405,{error:'Use GET.'});
+    if(!mapsEmbedKey()) return send(503,{error:'Google Maps preview is not configured.'});
+    const params=new URL(req.url,'http://localhost').searchParams;
+    const url=mapsEmbedUrl(params.get('lat'),params.get('lon'));
+    return url?send(200,{url}):send(400,{error:'Invalid coordinates.'});
   }
   if(path==='/api/reports' && req.method==='GET') {
     try {const reports=getStore().list(); return send(200,{reports,groups:groupReports(reports).map(g=>g.map(r=>r.id))});}

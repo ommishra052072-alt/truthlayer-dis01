@@ -5,6 +5,7 @@ import CameraCapture from './CameraCapture.jsx';
 import {demoClaim,demoUrl,referenceUrl} from './demo-example.mjs';
 import demoCard from './assets/historical-demo.png';
 import LocationPicker from './LocationPicker.jsx';
+import OverviewIntro from './OverviewIntro.jsx';
 import {EvidenceComparison,IncidentTimeline,IncidentWorkspace} from './IncidentViews.jsx';
 const LanguageContext=React.createContext('English');
 const useTranslation=()=>{const language=useContext(LanguageContext);return text=>translate(language,text);};
@@ -44,9 +45,9 @@ function Report({report}) {
     <div className="result-disclaimer">{tx('AI assessments require human review. Follow official emergency guidance.')}</div>
   </div>;
 }
-function Verify({language,t,onSaved,onLanguage,demo}) {
+function Verify({language,t,onSaved,onLanguage,demo,initialType}) {
   const tx=useTranslation();
-  const [type,setType]=useState('Text'),[content,setContent]=useState(demo?demoClaim:''),[url,setUrl]=useState(demo?demoUrl:'');
+  const [type,setType]=useState(initialType||'Text'),[content,setContent]=useState(demo?demoClaim:''),[url,setUrl]=useState(demo?demoUrl:'');
   const [file,setFile]=useState(null),[busy,setBusy]=useState(false),[error,setError]=useState(''),[report,setReport]=useState(null);
   const [demoCamera,setDemoCamera]=useState(false);
   const [place,setPlace]=useState(''),[lat,setLat]=useState(''),[lon,setLon]=useState(''),[consent,setConsent]=useState(false);
@@ -96,7 +97,7 @@ function Verify({language,t,onSaved,onLanguage,demo}) {
       {type==='URL'&&<label className="field-label">{tx('Article URL')}<input required type="url" value={url} onChange={e=>setUrl(e.target.value)} placeholder="https://example.com/article"/><span className="field-hint">{tx('Public HTTPS pages only. Some publishers block extraction.')}</span></label>}
       {type==='Image'&&<><label className="upload-zone" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();choose(e.dataTransfer.files[0]);}}><Upload size={24}/><b>{file?.name||tx('Choose or drop a screenshot')}</b><span>PNG, JPEG, WEBP · up to 5 MB</span><input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>choose(e.target.files[0])}/></label><CameraCapture onCapture={choose} tx={tx}/><button type="button" className="secondary-btn" disabled={!file||busy} onClick={extract}>{tx('Extract text for review')}</button><p className="field-hint">{tx('OCR runs locally. Review extracted text before submitting. OCR cannot authenticate images.')}</p></>}
       <label className="field-label extra-field">{tx('Report language')}<select value={language} onChange={e=>onLanguage(e.target.value)}>{Object.keys(labels).map(l=><option key={l}>{l}</option>)}</select></label>
-      <details className="extra-field"><summary>{tx('Optional incident location')}</summary><LocationPicker tx={tx} hasCoordinates={!!(lat||lon)} onLocation={c=>{setLat(c.lat);setLon(c.lon);}} onClear={()=>{setLat('');setLon('');}}/><label className="field-label">{tx('Location name')}<input value={place} onChange={e=>setPlace(e.target.value)} placeholder="User-provided location"/></label><div className="form-row"><label className="field-label">{tx('Latitude')}<input value={lat} onChange={e=>setLat(e.target.value)} placeholder="Optional"/></label><label className="field-label">{tx('Longitude')}<input value={lon} onChange={e=>setLon(e.target.value)} placeholder="Optional"/></label></div></details>
+      <details className="extra-field"><summary>{tx('Optional incident location')}</summary><LocationPicker tx={tx} coordinates={{lat,lon}} place={place} hasCoordinates={!!(lat||lon)} onLocation={c=>{setLat(c.lat);setLon(c.lon);}} onClear={()=>{setLat('');setLon('');}}/><label className="field-label">{tx('Location name')}<input value={place} onChange={e=>setPlace(e.target.value)} placeholder="User-provided location"/></label><div className="form-row"><label className="field-label">{tx('Latitude')}<input value={lat} onChange={e=>setLat(e.target.value)} placeholder="Optional"/></label><label className="field-label">{tx('Longitude')}<input value={lon} onChange={e=>setLon(e.target.value)} placeholder="Optional"/></label></div></details>
       <label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/> {tx('I agree to send the claim to search providers and, if configured, Google Gemini. The report is saved in this local database.')}</label>
       {error&&<p role="alert">{error}</p>}
       <button className="primary-btn full" disabled={busy||type==='Image'||!consent}>{busy?tx('Processing…'):t.analyse} <ArrowRight size={16}/></button>
@@ -117,7 +118,7 @@ function Dashboard({page,t,reports,groups,navigate,select}) {
   const real=reports.filter(r=>!r.demo);
   const stats=[['Reports',real.length],['Possible duplicate groups',grouped.filter(g=>g.filter(r=>!r.demo).length>1).length],['Unverified',real.filter(r=>r.status==='Unverified').length],['Locations supplied',real.filter(r=>r.location?.name).length]];
   if(page==='incidents') return <section><Heading eyebrow="SITUATIONAL AWARENESS" title={t.incidents}>Review mapped reports and their recorded evidence dates.</Heading><IncidentWorkspace reports={reports} groups={groups} onOpen={select} tx={tx}/></section>;
-  return <section>{page==='overview'&&<div className="welcome-row"><div><div className="eyebrow"><span className="live-pulse"/> DISASTER INFORMATION MONITORING</div><h1>{tx("Clarity when information")}<br/><em>{tx("matters most.")}</em></h1><p>{tx('Review disaster claims and the evidence available to support them.')}</p><div className="welcome-actions"><button className="primary-btn" onClick={()=>navigate('verify')}><ShieldCheck size={17}/> {t.verify} <ArrowRight size={16}/></button><button className="secondary-btn" onClick={()=>navigate('verify',true)}>{tx('Demo scenario')}</button></div></div><div className="hero-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-globe"><Globe2 size={82}/></div><div className="float-tag tag-top" aria-hidden="true"><ShieldCheck size={13}/> {tx('Source review')}</div><div className="float-tag tag-bottom" aria-hidden="true"><Search size={13}/> {tx('Evidence trail')}</div></div></div>}
+  return <section>{page==='overview'&&<OverviewIntro navigate={navigate} tx={tx} t={t}/>}
     <Heading eyebrow="SITUATIONAL AWARENESS" title={page==='overview'?'Workspace activity':t[page]} >Reports are stored locally. Locations and duplicate groups require review.</Heading>
     <div className="stats-grid">{stats.map(([label,value],i)=>{const StatIcon=[FileText,Layers3,CircleHelp,MapPin][i];return <div className="stat-card" key={label}><div className="stat-icon"><StatIcon size={20}/></div><div className="stat-copy"><span>{tx(label)}</span><strong>{value}</strong><small>{tx('Local workspace')}</small></div></div>;})}</div>
     <div className="panel table-panel"><div className="table-toolbar"><div className="searchbox"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={tx("Search reports...")}/></div><select className="incident-filter" value={filter} onChange={e=>setFilter(e.target.value)}>{['All statuses','Supported','Contradicted','Mixed','Unverified'].map(s=><option key={s} value={s}>{tx(s)}</option>)}</select></div>
@@ -131,6 +132,7 @@ function Guide({t}) {const tx=useTranslation();return <section><Heading eyebrow=
 export default function App() {
   const [page,setPage]=useState('overview'),[menu,setMenu]=useState(false),[language,setLanguage]=useState('English'),[demo,setDemo]=useState(false);
   const [reports,setReports]=useState([]),[groups,setGroups]=useState([]),[selected,setSelected]=useState(null),[error,setError]=useState('');
+  const [initialType,setInitialType]=useState('Text');
   const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('truthlayer-theme')==='dark'?'dark':'light';}catch{return 'light';}});
   useEffect(()=>{
     document.documentElement.dataset.theme=theme;
@@ -140,13 +142,13 @@ export default function App() {
   const tx=text=>translate(language,text);
   async function refresh(){try{const data=await api('/api/reports');setReports(data.reports);setGroups(data.groups);setError('');}catch(e){setError(e.message);}}
   useEffect(()=>{refresh();},[]);
-  function navigate(p,isDemo=false){setDemo(isDemo);setPage(p);setMenu(false);setSelected(null);refresh();}
+  function navigate(p,isDemo=false,inputType='Text'){setInitialType(inputType);setDemo(isDemo);setPage(p);setMenu(false);setSelected(null);refresh();}
   return <LanguageContext.Provider value={language}><div className="app-shell"><aside className={'sidebar '+(menu?'open':'')}><div className="brand"><div className="brand-mark"><Shield size={21}/></div><div><b>truthlayer<span>.</span></b><small>DISASTER INTELLIGENCE</small></div><button className="close-mobile" onClick={()=>setMenu(false)}><X size={18}/></button></div>
     <div className="workspace-label">WORKSPACE</div><nav>{pages.map((p,i)=>{const Icon=icons[i];return <button key={p} className={'nav-item '+(page===p?'active':'')} onClick={()=>navigate(p)}><Icon size={17}/>{t[p]}</button>;})}</nav>
     <div className="sidebar-divider"/><label className="field-label">LANGUAGE<select className="language-select" value={language} onChange={e=>setLanguage(e.target.value)}>{Object.keys(labels).map(l=><option key={l}>{l}</option>)}</select></label>
     <div className="sidebar-bottom"><div className="status-box"><span className="status-dot"/><div><b>{tx('Local workspace')}</b><small>Human review required</small></div></div></div></aside>
     {menu&&<div className="scrim" onClick={()=>setMenu(false)}/>}
     <main className="main-area"><header className="topbar"><button className="mobile-menu" aria-label="Open menu" onClick={()=>setMenu(true)}><Menu/></button><div className="breadcrumb">Workspace / <b>{t[page]}</b></div><div className="top-actions"><button className="theme-toggle" type="button" onClick={()=>setTheme(theme==='light'?'dark':'light')} aria-label={tx(theme==='light'?'Switch to night mode':'Switch to day mode')} title={tx(theme==='light'?'Switch to night mode':'Switch to day mode')}>{theme==='light'?<Moon size={18}/>:<Sun size={18}/>}<span>{tx(theme==='light'?'Night mode':'Day mode')}</span></button><div className="system-status">LOCAL WORKSPACE</div></div></header>
-    <div className="page-wrap">{error&&<p role="alert">{error}</p>}{selected?<><button className="secondary-btn" onClick={()=>setSelected(null)}>{tx('Back to reports')}</button><Report report={selected}/></>:page==='verify'?<Verify language={language} t={t} onSaved={refresh} onLanguage={setLanguage} demo={demo}/>:page==='guide'?<Guide t={t}/>:<Dashboard page={page} t={t} reports={reports} groups={groups} navigate={navigate} select={setSelected}/>}</div>
+    <div className="page-wrap">{error&&<p role="alert">{error}</p>}{selected?<><button className="secondary-btn" onClick={()=>setSelected(null)}>{tx('Back to reports')}</button><Report report={selected}/></>:page==='verify'?<Verify language={language} t={t} onSaved={refresh} onLanguage={setLanguage} demo={demo} initialType={initialType}/>:page==='guide'?<Guide t={t}/>:<Dashboard page={page} t={t} reports={reports} groups={groups} navigate={navigate} select={setSelected}/>}</div>
     <footer className="footer"><span>© TruthLayer Intelligence</span><span>{tx('Human review required · Not an emergency alert service')}</span></footer></main></div></LanguageContext.Provider>;
 }
