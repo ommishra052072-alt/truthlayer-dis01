@@ -70,3 +70,9 @@ The shared password is intended for a small trusted demo. Use HTTPS and keep cre
 
 Choose Demo scenario on the overview. Review the hypothetical claim, acknowledge the search notice and analyse it. Open Incident intelligence to inspect saved reports, filters and possible duplicate groups. Use only user-supplied coordinates for map links. Internet access is required for source retrieval.
 
+
+## Incident intelligence views
+
+Open Incident intelligence to explore saved, non-demo reports with valid user-supplied coordinates. Click a map marker or report in the list to inspect it. Reports at identical coordinates share a marker. The default map uses bundled country boundaries and works offline. Loading optional OpenStreetMap street tiles shares the viewed area with OpenStreetMap.
+
+Open a verification report to compare recorded source assessments across supporting, contradicting, contextual and unassessed columns. These are AI assessments when available and require human review. The timeline shows recorded submission and source dates, with related reports grouped using the existing similarity heuristic. These dates may differ from the actual incident time.

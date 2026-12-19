@@ -5,6 +5,7 @@ import "./styles.css";
 import "./light-theme.css";
 import "./theme-controls.css";
 import "./palette.css";
+import "./intelligence.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode><App /></React.StrictMode>
