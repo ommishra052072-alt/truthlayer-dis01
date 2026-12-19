@@ -24,7 +24,6 @@ const messages={
   "No matching mapped reports. Add valid coordinates to a non-demo report to see it here.":["कोई मेल खाती रिपोर्ट नहीं है। रिपोर्ट में मान्य निर्देशांक जोड़ें।","जुळणारे अहवाल नाहीत. अहवालात वैध निर्देशांक जोडा."],
   "Google Maps receives the selected coordinates when preview is opened.":["पूर्वावलोकन खोलने पर निर्देशांक Google Maps को भेजे जाते हैं।","पूर्वावलोकन उघडल्यावर निर्देशांक Google Maps ला पाठवले जातात."],
   "Overview boundaries are bundled with the application. Street map and Google Maps previews contact external providers.":["सीमाएँ ऐप में उपलब्ध हैं। सड़क और Google Maps दृश्य बाहरी सेवाओं का उपयोग करते हैं।","सीमा अॅपमध्ये उपलब्ध आहेत. रस्त्यांचा आणि Google Maps चा वापर बाह्य सेवा करतात."],
-  "Pick on map":["मानचित्र पर चुनें","नकाशावर निवडा"],
   "Close map picker":["मानचित्र बंद करें","नकाशा बंद करा"],
   "Find place in Google Maps":["Google Maps में स्थान खोजें","Google Maps मध्ये ठिकाण शोधा"],
   "Click the map to choose coordinates. Add a location name before submitting.":["निर्देशांक चुनने के लिए मानचित्र पर क्लिक करें। स्थान का नाम जोड़ें।","निर्देशांक निवडण्यासाठी नकाशावर क्लिक करा. ठिकाणाचे नाव जोडा."],
