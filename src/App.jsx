@@ -133,7 +133,7 @@ export default function App() {
   const [page,setPage]=useState('overview'),[menu,setMenu]=useState(false),[language,setLanguage]=useState('English'),[demo,setDemo]=useState(false);
   const [reports,setReports]=useState([]),[groups,setGroups]=useState([]),[selected,setSelected]=useState(null),[error,setError]=useState('');
   const [initialType,setInitialType]=useState('Text');
-  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('truthlayer-theme')==='dark'?'dark':'light';}catch{return 'light';}});
+  const [theme,setTheme]=useState(()=>{try{return localStorage.getItem('truthlayer-theme')==='light'?'light':'dark';}catch{return 'dark';}});
   useEffect(()=>{
     document.documentElement.dataset.theme=theme;
     try{localStorage.setItem('truthlayer-theme',theme);}catch{}
